@@ -58,14 +58,14 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;ba
  <div class="field"><label>نام نمایشی ربات</label><input id="botName" value="ARSHIA"></div>
  <div class="unlockBox"><div class="unlockState" id="unlockState">🔒 هوش مصنوعی قفل است؛ رمز را وارد کن.</div><div class="unlockRow"><input id="unlockPassword" type="password" placeholder="رمز فعال‌سازی" inputmode="numeric"><button class="primary" id="unlockBtn">تأیید و فعال‌سازی</button></div><label class="check"><input type="checkbox" id="showPass"> نمایش رمز</label></div>
  <input id="apiUrl" type="hidden" value="https://generativelanguage.googleapis.com/v1beta/models"><div class="field"><label>سرویس هوش مصنوعی</label><input value="Google Gemini (Free Tier)" readonly dir="ltr"></div>
- <div class="field"><label>نام مدل Gemini</label><input id="model" value="gemini-2.5-flash" dir="ltr"></div>
+ <div class="field"><label>نام مدل Gemini</label><input id="model" value="gemini-3.5-flash-lite" dir="ltr"></div>
  <div class="field"><label>کلید Gemini API (پس از فعال‌سازی وارد کن)</label><input id="apiKey" type="password" placeholder="کلید Google AI Studio" dir="ltr"></div>
  <div class="notice">نکته مهم: رمز 12345678 فقط قفل نمایشی این صفحه را باز می‌کند و به‌تنهایی مدل هوش مصنوعی یا اینترنت رایگان فعال نمی‌کند. برای پاسخ واقعی باید کلید Gemini API معتبر داشته باشی. این رمز داخل فایل HTML قابل مشاهده است و امنیت واقعی ایجاد نمی‌کند؛ برای انتشار عمومی، احراز هویت را سمت سرور انجام بده و کلید API را در HTML قرار نده.</div>
  <div class="rowbtn"><button class="secondary" id="closeSettings">بستن</button><button class="primary" id="saveSettings">ذخیره تنظیمات</button></div>
 </div></div><div class="toast" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s);
-let botName='ARSHIA',apiKey='',apiUrl='https://generativelanguage.googleapis.com/v1beta/models',model='gemini-2.5-flash',unlocked=false,speakEnabled=true,mood='friendly',history=[],recognition=null,isListening=false;
+let botName='ARSHIA',apiKey='',apiUrl='https://generativelanguage.googleapis.com/v1beta/models',model='gemini-3.5-flash-lite',unlocked=false,speakEnabled=true,mood='friendly',history=[],recognition=null,isListening=false;
 const messages=$('#messages'),orbscene=$('#orbscene');
 function toast(t){const x=$('#toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2500)}
 function setStatus(t){$('#status').textContent='● '+t}
@@ -87,7 +87,7 @@ $('#speakToggle').onclick=()=>{speakEnabled=!speakEnabled;$('#speakToggle').text
 $('#settingsBtn').onclick=()=>$('#settings').classList.add('show');$('#closeSettings').onclick=()=>$('#settings').classList.remove('show');
 $('#showPass').onchange=()=>$('#unlockPassword').type=$('#showPass').checked?'text':'password';
 $('#unlockBtn').onclick=()=>{if($('#unlockPassword').value==='12345678'){unlocked=true;$('#unlockState').textContent='🔓 قفل باز شد؛ حالا می‌تونی سرویس API رو تنظیم کنی.';$('#unlockState').style.color='#65f4bd';setModeLabel();toast('فعال‌سازی انجام شد')}else{unlocked=false;$('#unlockState').textContent='⛔ رمز اشتباه است؛ دوباره امتحان کن.';$('#unlockState').style.color='#ff8d9d';toast('رمز واردشده صحیح نیست')}};
-$('#saveSettings').onclick=()=>{botName=$('#botName').value.trim()||'ARSHIA';apiUrl=$('#apiUrl').value.trim();model=$('#model').value.trim()||'gpt-4o-mini';apiKey=$('#apiKey').value.trim();if(apiKey&&!unlocked){toast('اول رمز فعال‌سازی را تأیید کن');return}document.title=botName+' AI';$('.brand h1').innerHTML='<span>'+botName.replace(/[<>]/g,'')+'</span> AI';$('.profile h2').textContent='سلام، من '+botName+' هستم';setModeLabel();$('#settings').classList.remove('show');toast(apiKey?'تنظیمات ذخیره شد؛ API آماده استفاده است':'تنظیمات ذخیره شد')};
+$('#saveSettings').onclick=()=>{botName=$('#botName').value.trim()||'ARSHIA';apiUrl=$('#apiUrl').value.trim();model=$('#model').value.trim()||'gemini-3.5-flash-lite';apiKey=$('#apiKey').value.trim();if(apiKey&&!unlocked){toast('اول رمز فعال‌سازی را تأیید کن');return}document.title=botName+' AI';$('.brand h1').innerHTML='<span>'+botName.replace(/[<>]/g,'')+'</span> AI';$('.profile h2').textContent='سلام، من '+botName+' هستم';setModeLabel();$('#settings').classList.remove('show');toast(apiKey?'تنظیمات ذخیره شد؛ API آماده استفاده است':'تنظیمات ذخیره شد')};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(window.AndroidBridge&&window.AndroidBridge.startVoice){
  $('#micBtn').onclick=()=>{try{window.AndroidBridge.startVoice();orbscene.classList.add('listening');$('#micBtn').classList.add('on');setStatus('گوش می‌دم… صحبت کن');$('#voiceHint').textContent='در حال شنیدن صدای فارسی…'}catch(e){toast('امکان شروع میکروفون نیست')}};
