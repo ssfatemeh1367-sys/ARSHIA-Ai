@@ -8,6 +8,7 @@ import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.speech.RecognizerIntent;
 import android.speech.tts.TextToSpeech;
+import android.speech.tts.Voice;
 import android.speech.tts.UtteranceProgressListener;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
@@ -69,6 +70,12 @@ public class MainActivity extends Activity {
             if (status == TextToSpeech.SUCCESS) {
                 int result = tts.setLanguage(new Locale("fa", "IR"));
                 ttsReady = result != TextToSpeech.LANG_MISSING_DATA && result != TextToSpeech.LANG_NOT_SUPPORTED;
+                if (ttsReady && tts.getVoices() != null) {
+                    for (Voice voice : tts.getVoices()) {
+                        String voiceName = voice.getName() == null ? "" : voice.getName().toLowerCase(Locale.ROOT);
+                        if ("fa".equals(voice.getLocale().getLanguage()) && (voiceName.contains("male") || voiceName.contains("man") || voiceName.contains("masculine"))) { tts.setVoice(voice); break; }
+                    }
+                }
                 tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
                     @Override public void onStart(String utteranceId) {}
                     @Override public void onDone(String utteranceId) { callJs("window.onNativeSpeechEnd && window.onNativeSpeechEnd()"); }
