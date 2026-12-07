@@ -5,6 +5,7 @@
     <application
         android:allowBackup="false"
         android:label="ARSHIA AI"
+        android:icon="@drawable/ic_launcher"
         android:theme="@android:style/Theme.Material.NoActionBar"
         android:usesCleartextTraffic="false"
         android:supportsRtl="true">
