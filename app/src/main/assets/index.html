@@ -57,7 +57,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;ba
  <h3>⚙ تنظیمات ARSHIA</h3><p class="sub">نام و رفتار دستیار، فعال‌سازی و اتصال سرویس هوش مصنوعی را از این بخش مدیریت کن.</p>
  <div class="field"><label>نام نمایشی ربات</label><input id="botName" value="ARSHIA"></div>
  <div class="unlockBox"><div class="unlockState" id="unlockState">🔒 هوش مصنوعی قفل است؛ رمز را وارد کن.</div><div class="unlockRow"><input id="unlockPassword" type="password" placeholder="رمز فعال‌سازی" inputmode="numeric"><button class="primary" id="unlockBtn">تأیید و فعال‌سازی</button></div><label class="check"><input type="checkbox" id="showPass"> نمایش رمز</label></div>
- <div class="field"><label>سرویس هوش مصنوعی</label><input value="Google Gemini (Free Tier)" readonly dir="ltr"></div>
+ <input id="apiUrl" type="hidden" value="https://generativelanguage.googleapis.com/v1beta/models"><div class="field"><label>سرویس هوش مصنوعی</label><input value="Google Gemini (Free Tier)" readonly dir="ltr"></div>
  <div class="field"><label>نام مدل Gemini</label><input id="model" value="gemini-2.5-flash" dir="ltr"></div>
  <div class="field"><label>کلید Gemini API (پس از فعال‌سازی وارد کن)</label><input id="apiKey" type="password" placeholder="کلید Google AI Studio" dir="ltr"></div>
  <div class="notice">نکته مهم: رمز 12345678 فقط قفل نمایشی این صفحه را باز می‌کند و به‌تنهایی مدل هوش مصنوعی یا اینترنت رایگان فعال نمی‌کند. برای پاسخ واقعی باید کلید Gemini API معتبر داشته باشی. این رمز داخل فایل HTML قابل مشاهده است و امنیت واقعی ایجاد نمی‌کند؛ برای انتشار عمومی، احراز هویت را سمت سرور انجام بده و کلید API را در HTML قرار نده.</div>
